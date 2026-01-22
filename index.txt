@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8" />
+  <title>चुनाव परिणाम</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>चुनाव परिणाम</h1>
+  <p>Latest Update</p>
+</header>
+
+<main>
+  <table id="resultTable">
+    <thead>
+      <tr>
+        <th>दल</th>
+        <th>सिट संख्या</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <canvas id="barChart" width="400" height="200"></canvas>
+</main>
+
+<footer>
+  <p>© 2026 Your Website</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

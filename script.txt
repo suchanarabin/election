@@ -1,0 +1,37 @@
+const data = fetch('data.json')
+  .then(response => response.json())
+  .then(data => {
+    const tableBody = document.querySelector('#resultTable tbody');
+    const partyNames = [];
+    const seats = [];
+
+    data.forEach(item => {
+      // Fill table
+      const row = document.createElement('tr');
+      row.innerHTML = `<td>${item.party}</td><td>${item.seats}</td>`;
+      tableBody.appendChild(row);
+
+      // Chart data
+      partyNames.push(item.party);
+      seats.push(item.seats);
+    });
+
+    // Create Chart
+    const ctx = document.getElementById('barChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: partyNames,
+        datasets: [{
+          label: 'सिट संख्या',
+          data: seats,
+          backgroundColor: 'rgba(54, 162, 235, 0.7)',
+          borderColor: 'rgba(54, 162, 235, 1)',
+          borderWidth: 1
+        }]
+      },
+      options: {
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  });
